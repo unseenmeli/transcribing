@@ -1,65 +1,107 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
 
 export default function Home() {
+  const [currentPage, setCurrentPage] = useState(1);
+  const totalPages = 40;
+
+  const renderPageNumbers = () => {
+    const pages = [];
+
+    // Show: 1, 2, 3, ..., currentPage-1, currentPage, currentPage+1, ..., 38, 39, 40
+    if (currentPage <= 4) {
+      // Near start: show 1,2,3,4,5,...,38,39,40
+      for (let i = 1; i <= Math.min(5, totalPages); i++) {
+        pages.push(i);
+      }
+      if (totalPages > 7) {
+        pages.push('...');
+        for (let i = totalPages - 2; i <= totalPages; i++) {
+          pages.push(i);
+        }
+      }
+    } else if (currentPage >= totalPages - 3) {
+      // Near end: show 1,2,3,...,36,37,38,39,40
+      for (let i = 1; i <= 3; i++) {
+        pages.push(i);
+      }
+      pages.push('...');
+      for (let i = totalPages - 4; i <= totalPages; i++) {
+        pages.push(i);
+      }
+    } else {
+      // Middle: show 1,2,3,...,current-1,current,current+1,...,38,39,40
+      for (let i = 1; i <= 3; i++) {
+        pages.push(i);
+      }
+      pages.push('...');
+      for (let i = currentPage - 1; i <= currentPage + 1; i++) {
+        pages.push(i);
+      }
+      pages.push('...');
+      for (let i = totalPages - 2; i <= totalPages; i++) {
+        pages.push(i);
+      }
+    }
+
+    return pages;
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen bg-amber-50 p-8">
+      <div className="max-w-7xl mx-auto">
+        {/* Page Navigation */}
+        <div className="flex justify-center items-center gap-1 mb-8">
+          {renderPageNumbers().map((page, index) => (
+            page === '...' ? (
+              <span key={`dots-${index}`} className="px-2 text-amber-800">...</span>
+            ) : (
+              <button
+                key={page}
+                onClick={() => setCurrentPage(page as number)}
+                className={`px-3 py-1 text-sm transition-colors ${
+                  currentPage === page
+                    ? "text-amber-900 underline font-bold"
+                    : "text-amber-600 hover:text-amber-800"
+                }`}
+              >
+                {page}
+              </button>
+            )
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+
+        {/* Content */}
+        <div className="grid grid-cols-[40%_60%] gap-16 items-start">
+          {/* Left: Image */}
+          <div className="flex items-start justify-center">
+            <img
+              src="/assets/images/newP1.jpeg"
+              alt={`Page ${currentPage}`}
+              className="w-full max-w-md h-auto -rotate-90"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
+
+          {/* Right: Text Fields */}
+          <div className="flex flex-col gap-8 text-amber-900 pt-8">
+            <div>
+              <div className="text-xl font-semibold mb-2">Georgian:</div>
+              <div className="text-base">__</div>
+            </div>
+
+            <div>
+              <div className="text-xl font-semibold mb-2">English:</div>
+              <div className="text-base">__</div>
+            </div>
+
+            <div>
+              <div className="text-xl font-semibold mb-2">Notes:</div>
+              <div className="text-base">__</div>
+            </div>
+          </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }
